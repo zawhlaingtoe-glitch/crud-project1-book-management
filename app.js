@@ -110,12 +110,23 @@ app.get("/books/new", async(req, res) => {
 app.post("/books", async(req, res) => {
     console.log(req.body);
     const { title, author } = await req.body;
+
+
     try {
+
+        if (!title || !author || title.trim() === "" || author.trim() === "") {
+            return res.status(400)
+                .render("form", {
+                    book: { title, author },
+                    error: "Author and book are required! "
+                })
+        }
         const newBook = {
             id: books.length + 1,
             title,
             author,
         };
+
         books.push(newBook);
         res.status(201).redirect("/")
     } catch (error) {
@@ -133,6 +144,7 @@ app.put("/books/:id", async(req, res) => {
                     error: "Books not found!"
                 })
         }
+
         book.title = req.body.title;
         book.author = req.body.author;
         res.status(200).redirect("/")

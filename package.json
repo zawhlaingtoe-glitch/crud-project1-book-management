@@ -1,0 +1,21 @@
+{
+    "name": "app4",
+    "version": "1.0.0",
+    "description": "",
+    "main": "app.js",
+    "scripts": {
+        "dev": "nodemon app.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "dotenv": "^17.3.1",
+        "ejs": "^5.0.1",
+        "express": "^5.2.1",
+        "file": "^0.2.2",
+        "fs": "^0.0.1-security",
+        "method-override": "^3.0.0",
+        "morgan": "^1.10.1"
+    }
+}
